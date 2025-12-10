@@ -1,0 +1,1 @@
+console.log("Ecka isveda i outputa is render.js")
