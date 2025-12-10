@@ -23,6 +23,16 @@ app.whenReady().then(() => {
     }
   })
 })
+app.on("child-process-gone", (event, details) => {
+  if (details.type === "GPU") {
+      console.log("Ecka GPU process crashed:", details.reason);
+
+      // Example: reload your window
+      for (const window of BrowserWindow.getAllWindows()) {
+          window.reload();
+      }
+  }
+});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
