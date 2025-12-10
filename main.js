@@ -12,6 +12,10 @@ function createWindow () {
 
   win.loadFile('index.html')    
   win.webContents.openDevTools()
+  setInterval(() => {
+    const metrics = app.getAppMetrics();
+    console.log(metrics);
+}, 50000);
 }
 
 app.whenReady().then(() => {
